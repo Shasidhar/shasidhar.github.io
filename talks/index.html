@@ -1,0 +1,14 @@
+---
+layout: default
+title: Talks
+description: Talks by Shasidhar Eranti on streaming, governance and data platforms, with videos, slides and code.
+---
+<section class="cream">
+<div class="wrap band">
+<h1>Talks</h1>
+<p class="muted">Lessons from real platforms, on stage since 2015.</p>
+<ul class="cards">
+{% for talk in site.data.talks %}{% include talk-card.html talk=talk %}{% endfor %}
+</ul>
+</div>
+</section>

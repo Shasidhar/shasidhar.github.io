@@ -1,0 +1,107 @@
+---
+layout: post
+title: "Building Spark Streaming App - Part 3 (First Iteration)"
+date: 2016-05-19
+permalink: "/spark/2016/05/19/building-spark-streaming-app-part-3.html"
+description: "In previous blog we have discussed about data formats we are dealing with and the results we have to generate. In this blog we will focus on implementing the same. Let’s..."
+series_part: 3
+---
+{% raw %}
+<p>In previous <a href="https://shasidhar.github.io/spark/2016/05/08/building-spark-streaming-app-part-2.html">blog</a> we have discussed  about data formats we are dealing with and the results we have to generate. In this blog we will focus on implementing the same. Let’s see the first method of implementation, i.e.  <strong><em>Iteration 1</em></strong>. Going forward, we will discuss on required changes on this implementation and need for the changes. 
+<strong>Streaming Components</strong></p>
+
+<p>In any streaming application there will be three components, i.e Input Source, processing and Output Store. Hence, in first iteration we will use following,</p>
+
+<ol>
+  <li>Input Source - Files</li>
+  <li>Processing - Spark Streaming APIs</li>
+  <li>Output Store - Files</li>
+</ol>
+
+<p>By looking at these components, it’s obvious that we will be using FileInput and FileOutput streams of spark streaming engine in this phase.</p>
+
+<p>Before we start looking at coding for different components let’s see data structure we will be using to map input record into a scala object.</p>
+
+<p><strong>SensorRecord</strong></p>
+
+<pre>
+<code data-trim="" class="Java">
+ case class SensorRecord(dateTime: DateTime,
+	country:String,
+	state:String,
+	city:String,
+	sensorStatus:String)
+</code>
+</pre>
+
+<p><strong>Receiver</strong></p>
+
+<p>As I have mentioned above, we will be using FileInput Stream to read our source data .So that we can process them in spark streaming. Following code snippet shows how to create DStream from files.</p>
+
+<pre>
+<code data-trim="" class="Java">
+	val ssc = new StreamingContext(sparkConf,Seconds(batchTime))
+	val data = ssc.textFileStream(streamingConfig.getString("source-dir"))
+</code>
+</pre>
+
+<p>If you observe  the code snippet, there are two parameters.</p>
+
+<ol>
+  <li><em>batchTime</em> is the spark streaming batch interval.</li>
+  <li><em>source-dir</em> is the path from where we want to pull the data.</li>
+</ol>
+
+<p><strong>Aggregations</strong></p>
+
+<p>As we have discussed in previous blog, we are interested in generating three aggregations. Lets see <strong>Country wise statistics</strong> calculation function.</p>
+
+<pre>
+<code data-trim="" class="Java">
+ def calculateCountryStats(parsedDstream:DStream[SensorRecord],windowInterval:Int,slideInterval:Int):DStream[String]=
+  {
+	val countryAggregation = parsedDstream.map(eachRec=&gt;((eachRec.dateTime,eachRec.country),1))
+	val resultStream = countryAggregation.window(Seconds(windowInterval),Seconds(slideInterval)).groupByKey()
+		.mapValues(_.size)
+	resultStream.map
+	{
+		case ((dateTime:DateTime,country:String),count:Int) =&gt; 
+				dateTime.toString("yyyy-MM-dd HH:mm:ss")+","+country+","+count
+	}
+ }
+</code>
+</pre>
+
+<p>This function calculates country wise aggregations and returns back results in <em>csv</em> format.</p>
+
+<p>Function takes three parameters</p>
+
+<ol>
+  <li><em>parsedDstream</em> is the DStream of each record from input data mapped to SensorRecord object.</li>
+  <li><em>windowInterval</em> is the window for which aggregation is done.</li>
+  <li><em>slideInterval</em> is the slide time which controls slide interval inside a given window.</li>
+</ol>
+
+<p>Function returns DStream of String, and each record in output DStream will be in csv format <strong>2016-03-26 07:00:00,India,2</strong>, and they are self explainatory. Observe that we are having timestamps till hour.</p>
+
+<p>Similarly we will have two other functions to calculate <strong>State wise statistics</strong> and <strong>City wise statistics</strong>.</p>
+
+<p><strong>Output</strong></p>
+
+<p>Finally we will store the output into files using spark streaming API .</p>
+
+<pre>
+<code data-trim="" class="Java">
+ calculateCountryStats(parsedDstream,windowTime,slideTime).foreachRDD((outputRdd,time)=&gt;
+ {
+	if(!outputRdd.isEmpty()) 
+	  outputRdd.saveAsTextFile(streamingConfig.getString("output-dir")+"/countryStats/"+time.toString())
+ })
+
+</code>
+</pre>
+
+<p>This completes the spark streaming side of coding where we read data and populate the hourly aggregates into files. In next blog we will see how we show these results in zeppelin.</p>
+
+<p><em>For complete code refer</em> <strong><em>master branch</em></strong> <em>of <a href="https://github.com/Shasidhar/sensoranalytics">Sensor analytics</a> repository</em></p>
+{% endraw %}

@@ -1,0 +1,109 @@
+---
+layout: post
+title: "Structured Streaming with Kafka - Basics"
+date: 2017-01-14
+permalink: "/spark,/kafka/2017/01/14/spark-structured-streaming-with-kafka-basic.html"
+description: "In Spark latest distribution, we have got a support for Kafka over Structured Streaming APIs. I think this is the critical piece for most of the people out there who..."
+---
+{% raw %}
+<p>In Spark latest distribution, we have got a support for Kafka over Structured Streaming APIs. I think this is the critical piece for most of the people out there who want to use/experiment with the Structured Streaming for building streaming application. Reason being, Kafka is the defacto standard to be used as a streaming source. In this blog we will discuss about how to create Streaming pipelines with Kafka using Structured Streaming APIs.</p>
+
+<p>Before we see how to create data streams with kafka let us briefly understand the idea of Spark’s Structured streaming. The core idea of Structured streaming stands on concept called <strong>Repeated Queries (RQ)</strong>. RQ is a simple idea of running the same queries again and again. If we look into any streaming application this is what we do essentially. The new Structured streaming introduced in Spark 2.0 is based on RQ’s. For more details on Structured streaming APIs please look into the <a href="http://spark.apache.org/docs/latest/structured-streaming-programming-guide.html">Spark Structured Streaming</a> documentation.</p>
+
+<p>Now we got a gist about the new structured streaming concept, let’s see how we can create Kafka streams using this API. The examples in this blog will be comparing the different aspects of old DStream API with Structured Streaming API, hope that will help people to quickly start understanding the new APIs.</p>
+
+<p><strong>NOTE</strong> We will use kafka topic name as <em>blog</em> and kafka broker as <em>localhost:9092</em> in all the following examples.</p>
+
+<h2 id="ways-to-create-a-stream">Ways to create a Stream</h2>
+<p>In any streaming application, first thing we wanted to do is create an input stream. Let’s see how we can create input stream in old and new ways</p>
+
+<h3 id="in-dstream-api">In DStream API</h3>
+<p>With respect to Kafka we can create input streams in two ways. <strong>Receiver Based approach</strong> and <strong>Direct approach</strong>. The main difference between these are in the way input data is fetched from Kafka into Spark, but once we receive the data everything else remains same for processing.</p>
+
+<p>For all the input streams we need following parameters. We will have a map of following parameters.</p>
+
+<ol>
+  <li>kafka.bootstrap.servers -&gt; localhost:9092</li>
+  <li>group.id -&gt; test</li>
+  <li>zkQuorum -&gt; localhost:2181</li>
+</ol>
+
+<p>Let’s see how we use to create input DStreams.</p>
+
+<p><strong>Receiver Based approach</strong></p>
+<pre>
+<code data-trim="" class="Java">
+   val kafkaStream = KafkaUtils.createStream(streamingContext,zkQuorum,group.id, Map[blog-&gt;1])
+</code>
+</pre>
+
+<p>The last parameter <em>Map[blog-&gt;1]</em> indicates the partitions to be consumed from the topic blog. If we want to consume more topics we just have to add more entries into this map.</p>
+
+<p><strong>Direct approach</strong></p>
+<pre>
+<code data-trim="" class="Java">
+    val kafkaParams = Map[String, String]("metadata.broker.list" -&gt; localhost:9092)
+    val directKafkaStream = KafkaUtils.createDirectStream[
+     String, String, StringDecoder, StringDecoder](
+     streamingContext, kafkaParams, set("blog"))
+</code>
+</pre>
+
+<p>Here we have to specify key and value types of the data received, their decoders to be used and also set of topics to be consumed.</p>
+
+<p>These are the ways which we used till now to create DStreams from the kafka to process data in Spark. You can find more details about these two different ways to consume data from Kafka in <a href="https://spark.apache.org/docs/latest/streaming-kafka-0-8-integration.html">Spark Streaming Documentation</a></p>
+
+<p>Now let’s shift our gears to see how to create input streams with Structured Streaming API.</p>
+
+<h3 id="in-structured-streaming-api">In Structured Streaming API</h3>
+<p>If you have already used structured streaming APIs to create dataframes/datasets, you won’t find much difference between creation of kafka input streams and dataframes.</p>
+
+<p>Following code snippet shows how to create a <em>SparkSession</em> and then use it to create input stream of data. For better understanding on how to process a stream, I have added code to create a query which is <strong>RQ</strong> and generate output also.</p>
+
+<pre>
+<code data-trim="" class="java">
+    val spark = SparkSession
+      .builder()
+      .appName("Spark structured streaming Kafka example")
+      .master("local")
+      .getOrCreate()
+
+    val inputstream = spark.readStream
+        .format("kafka")
+        .option("kafka.bootstrap.servers", "localhost:9092")
+        .option("subscribe", "blog")
+        .load()
+
+    val keyValueString = inputstream.selectExpr("CAST(key AS STRING)", "CAST( value AS STRING)").as[(String, String)]
+
+    val wordCounts = keyValueString.map(_._2.split(" ")).groupBy("value").count()
+
+    val query = wordCounts.writeStream
+        .outputMode("complete")
+        .format("console")
+        .start()
+
+    query.awaitTermination()        
+</code>
+</pre>
+
+<p>Let’s understand what is happening in the above code snippet. First we created SparkSession. Using this session we created a DataStream from kafka for topic <em>blog</em>. Once we have the stream, we have to convert the data using standard data types. We are converting the input Key/Values to strings. Once we have the data in String, we can do any operation. Here I’m doing wordcount operation on <em>values</em>. Once we have the wordcounts we are writing results to console.</p>
+
+<p>There are different ways we can generate the outputs from there Structured Streams. Here I’m generating the output in <em>complete</em> and writing to console. Which actually performs wordcounts for each batch and writes the counts to console. All the output modes which are supported in Structured Streaming APIs can also be used with respect to Kafka streams, for more details on output modes and how to use them refer <a href="http://spark.apache.org/docs/latest/structured-streaming-programming-guide.html#output-modes">Structured Streaming documentaion</a></p>
+
+<p>If you observe the last line, that is where we are informing spark to run all the computations for <em>query</em> are running repeatedly. Now we have seen how to create kafka streams in new APIs, let’s see what are the variations/functionalities these APIs gives us apart from the existing functionalities. One functionality I will  be discussing  here is on <em>ways to run a streaming query</em></p>
+
+<h3 id="ways-to-run-streaming-query">Ways to run streaming query</h3>
+
+<p>In new API we can run a query indefinitely or we can also run it for one time. <em>One time</em> has a different meaning which we will explore in the below section.</p>
+
+<p><strong>Running Query indefinitely</strong></p>
+
+<p>We all know this type, normally this is the way any streaming application looks. We have also used this in our program above. To run a streaming processing repeatedly we have to use <em>query.awaitTermination()</em> which is exactly same as <em>SparkStreamingContext.awaitTermination()</em>.</p>
+
+<p><strong>Running Query one time</strong></p>
+
+<p>Let’s say we want to run a streaming batch to consume all the existing data from Kafka and generate output. Earlier if we want to achieve this we use to start streaming program and stop gracefully. But now we have a ready API which we can use to run query to process existing data and continue other processing without stopping the context <em>query.processAllAvailable()</em>.This is useful for various applications.</p>
+
+<p>Hope this blog helps you to get started with the Structured Streaming APIs on Kafka. In the next blog we will see what are the different variations in Kafka streams and how we can do offset management with structured streaming APIs.</p>
+{% endraw %}

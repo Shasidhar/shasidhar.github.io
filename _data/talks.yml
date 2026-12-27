@@ -1,0 +1,75 @@
+# Newest first. The first four with "featured: true" show on the home page.
+# logos: file names in img/logos, without .svg
+- title: "Schiphol Group's Transformation to Unity Catalog"
+  event: Data + AI Summit 2025
+  colour: terracotta
+  featured: true
+  logos: [plane, databricks]
+  links:
+    - {label: Video, url: "https://www.youtube.com/watch?v=IMsSqP2SSyI"}
+    - {label: Session, url: "https://www.databricks.com/dataaisummit/session/schiphol-groups-transformation-unity-catalog"}
+- title: "Serverless Streaming Pipelines: Integrating Delta Live Tables, Kafka, and Serverless Architectures"
+  short: Serverless Streaming Pipelines with Delta Live Tables and Kafka
+  event: Current Bengaluru 2025
+  colour: yellow
+  featured: true
+  logos: [apachekafka, databricks]
+  links:
+    - {label: Video, url: "https://current.confluent.io/post-conference-videos-2025/serverless-streaming-pipelines-integrating-delta-live-tables-kafka-and-serverless-architectures-bng25"}
+- title: Databricks SQL live demos
+  event: Data + AI World Tour Amsterdam 2024
+  colour: sage
+  logos: [databricks]
+- title: "Avoiding Common Pitfalls: Spark Structured Streaming with Kafka"
+  event: Kafka Summit London 2024
+  colour: peach
+  logos: [apachespark, apachekafka]
+  links:
+    - {label: Session, url: "https://www.confluent.io/events/kafka-summit-london-2024/avoiding-common-pitfalls-spark-structured-streaming-with-kafka/"}
+    - {label: Slides, url: "https://www.slideshare.net/slideshow/avoiding-common-pitfalls-spark-structured-streaming-with-kafka/267076235"}
+- title: "Keynote: Intelligent Data Warehousing"
+  event: DI Days Utrecht 2024
+  colour: yellow
+  logos: [databricks]
+- title: Disaster Recovery Strategies for Structured Streams
+  event: Data + AI Summit 2023
+  colour: sage
+  featured: true
+  logos: [apachespark, databricks]
+  links:
+    - {label: Video, url: "https://www.youtube.com/watch?v=Jrom6eAFCMA"}
+- title: "Delta Lake Streaming: Under the Hood"
+  event: Data + AI Summit 2021
+  colour: peach
+  featured: true
+  logos: [deltalake, apachespark]
+  links:
+    - {label: Video, url: "https://www.youtube.com/watch?v=1cBDGsSbwRA"}
+    - {label: Slides, url: "https://www.slideshare.net/slideshow/delta-lake-streaming-under-the-hood/249324976"}
+- title: Designing and Implementing a Real-time Data Lake with Dynamically Changing Schema
+  event: Data + AI Summit Europe 2020
+  colour: terracotta
+  logos: [deltalake, apachespark]
+  links:
+    - {label: Video, url: "https://www.youtube.com/watch?v=No55ImP-Jic"}
+    - {label: Slides, url: "https://www.slideshare.net/slideshow/designing-and-implementing-a-realtime-data-lake-with-dynamically-changing-schema/239445898"}
+- title: Interactive Data Analysis with Spark Streaming
+  event: Bangalore Apache Spark Meetup, December 2016
+  colour: yellow
+  logos: [apachespark]
+  links:
+    - {label: Slides, url: "https://www.slideshare.net/datamantra/interactive-data-analysis-in-spark-streaming-70222298"}
+    - {label: Code, url: "https://github.com/Shasidhar/dynamic-streaming"}
+- title: Building an End-to-End Streaming Application on Spark
+  event: Bangalore Apache Spark Meetup, March 2016
+  colour: sage
+  logos: [apachespark, apachekafka]
+  links:
+    - {label: Slides, url: "https://www.slideshare.net/datamantra/building-end-to-end-streaming-application-on-spark"}
+    - {label: Code, url: "https://github.com/Shasidhar/sensoranalytics"}
+- title: Spark and Machine Learning at Zinnia Systems
+  event: Bangalore Apache Spark Meetup, February 2015
+  colour: peach
+  logos: [apachespark]
+  links:
+    - {label: Slides, url: "https://www.slideshare.net/datamantra/machine-learning-at-scale-45062423"}

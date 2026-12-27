@@ -1,0 +1,82 @@
+---
+layout: post
+title: "Secondary Sorting in Hadoop"
+date: 2015-01-30
+permalink: "/hadoop/2015/01/30/secondary-sorting--in-hadoop.html"
+description: "I have read many blog’s about secondary sorting when I was learning hadoop. Most of these blogs tries to explain it conceptually which is not sufficient as it is kind of..."
+---
+{% raw %}
+<p>I have read many blog’s about secondary sorting when I was learning hadoop. Most of these blogs tries to explain it conceptually which is not sufficient as it is kind of hack in hadoop. In this blog let’s see how that can be understood in a better way .We see how data changes internally in each step of secondary sort.</p>
+
+<p>Let’s consider the problem statement given below and solve it with secondary sort.</p>
+
+<p><strong>We have a sales data where there are three columns <code>customerId, itemId, amountPaid</code> with these three columns what we want to is the maximum amount paid by the customer for a single item</strong></p>
+
+<h3 id="example-data"><strong>Example data</strong></h3>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: center">CustomerId</th>
+      <th style="text-align: center">ItemId</th>
+      <th style="text-align: center">AmountPaid</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">100</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">2</td>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">200</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">3</td>
+      <td style="text-align: center">1000</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">2</td>
+      <td style="text-align: center">400</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">5</td>
+      <td style="text-align: center">350</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">2</td>
+      <td style="text-align: center">6</td>
+      <td style="text-align: center">800</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>For this problem the basic solution is to write map-reduce where mapper will emit <code>key: customerId, value: amountPaid</code>. We get all the amountPaid values for each customer in reduce side. We can easily sort these values by using any sorting technique in reducer.</p>
+
+<p>But as I mentioned we want to solve it in a different way. Now, think of mapreduce frame work in hadoop, how it works. We all have heard about the word sorting in hadoop mapreduce framework. Yes, right!! All the map output keys are sorted by default in hadoop.</p>
+
+<p>Secondary sort is an idea where we keep map output key such a way that we get only required keys in the reduce side, other keys are ignored. To do this we have to make our key value pair from  <code>key:customerId,value:amountPaid</code>  to  	<code>key:&lt;customerId,amountPaid&gt;, 	value:NullWritable</code>.</p>
+
+<p>There are three main phases in mapreduce between mapper and reduce stages, and we have to manipulate all of them to have our solution.</p>
+
+<p><strong>Sorting</strong> : Sorting happens after mapper is finished with all input data. To have our composite key sorted in the required order, customerId by (ascending) and amountPaid by (descending) order, we have to overwrite sorting for compositeKey.</p>
+
+<p><em>Output</em> : <code>&lt;1,1000&gt;,&lt;1,400&gt;,&lt;1,350&gt;,&lt;1,100&gt;,&lt;2,800&gt;,&lt;2,200&gt;</code></p>
+
+<p><strong>Partitioning</strong> : Partitioning determines the reducer for every map-output key. If we leave out composite key here each key can go to different reducer, but we want all the keys for a particular customer should go to the single reducer. To do that we have to overwrite partitioning method. Lets think we have two reducers in our mapreduce job then the output would be,</p>
+
+<p><em>Output</em> : <code>reducer1: &lt;1,1000&gt;,&lt;1,400&gt;,&lt;1,350&gt;,&lt;1,100&gt;</code>
+		   <code>reducer2:  &lt;2,800&gt;,&lt;2,200&gt;</code></p>
+
+<p><strong>Grouping</strong>: “Grouping” groups all the map-output key value pairs of the mapper to generate single key with group of value input for the reducer. In our output we still have 4 distinct keys for customerId 1 and 2 distinct keys for customerId 2. But we want only the key with maximum amount to be selected for reduce function ignoring all other keys. To do that we have to overwrite grouping. By default grouping uses complete key <code>&lt;customerId,amountPaid&gt;</code> for grouping, we change it to use only <code>customerId</code> from our key.</p>
+
+<p><em>Output</em> : <code>&lt;1,1000&gt;</code>
+		   <code>&lt;2,800&gt;</code></p>
+
+<p>If we look into result of grouping, we are getting only the composite key with maximum amountPaid for each customer. There we got solution for our problem!!!</p>
+{% endraw %}

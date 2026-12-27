@@ -1,0 +1,108 @@
+---
+layout: post
+title: "Building Spark Streaming App - Part 4 (Zeppelin Visualization)"
+date: 2016-05-19
+permalink: "/spark/2016/05/19/building-spark-streaming-app-part-4.html"
+description: "In previous blog we discussed about how we populate the results in output file. As I mentioned in last blog , we will be discussing about how we show the results to the..."
+series_part: 4
+---
+{% raw %}
+<p>In previous <a href="https://shasidhar.github.io/spark/2016/05/08/building-spark-streaming-app-part-2.html">blog</a> we discussed about how we populate the results in output file. As I mentioned in last blog , we will be discussing about how we show the results to the business user. In my first blog of the series we decided to use Zepplin as an interface to show end results. So, let’s see how we show results in Zepplin.</p>
+
+<h2 id="zeppelin-dataloading">Zeppelin Dataloading</h2>
+
+<p>First step in using Zeppelin is to make zeppelin fetch data from our text files. Actually there is no special exercise we need to do it, we can directly use the normal spark way of loading the data and create RDDs or Dataframes inside zeppelin directly. One good thing about zeppelin is, once we start zeppelin, we get spark context created by default for us, it is similar to how we get Spark Context when we start spark shell.</p>
+
+<p>In our case we have data in csv format, we will need to read RDD and create Dataframes so that we can directly write queries and get the required results. So, I will show creation of Dataframe for country stats here.</p>
+
+<pre>
+<code data-trim="" class="Java">
+  case class countryStats(date:Date,hour:Int,country:String,count:Int)
+
+  val countryStatDF =  sc.cassandraTable("sensoranalytics","countrystats").map(row=&gt;{
+      val cal = Calendar.getInstance()
+      cal.setTimeInMillis(DateTimeFormat.forPattern(pattern).parseDateTime(row.get[String]("date")).getMillis)
+      countryStats(new Date(cal.getTimeInMillis),cal.get(Calendar.HOUR_OF_DAY),row.get[String]("country"),row.get[Int]("count"))
+    }).toDF
+</code>
+</pre>
+
+<p>If you see the code, we have a case class for countrystats first and then normal transformation to convert RDD into Dataframe.Similiarly we will be having Dataframes for other result sets also.</p>
+
+<h2 id="zeppelin-for-visualization">Zeppelin for visualization</h2>
+
+<p>Let’s start with what  zeppelin is all about ?, Zeppelin provides notebook based web interface for apache spark framework. It’s very powerful when we need to publish and share the reports across different people. Along with spark, zeppelin also supports other frameworks  like cassandra, flink etc. It’s very easy to setup and start using it. In our case we will be doing native spark coding inside zeppelin to show the results in different charts.</p>
+
+<p>Our output has hourly aggregated results. Let’s look into the format of the result we generated. Each row in a country wise aggregate is having <em>(2016-03-26 07:00:00,India,2)</em> format. We know in Zeppelin we want different grouping that is hourly, daily, weekly and monthly. Let’s see how we achieve each of them.</p>
+
+<h2 id="recent-hours-aggregation">Recent Hours Aggregation</h2>
+
+<p>In this aggregate we want to see the report of last given recent hours, means user will give input of how many hours of report he is interested in.</p>
+
+<p>In order to achieve this we want UDF to validate the record belongs to present date and return all qualified records for given hours. Following is the UDF which will do the required filtering.</p>
+
+<pre>
+<code data-trim="" class="Java">
+ def recentHours(hour:Int,inputDate:Date,input:Int):Boolean=
+  {
+	val cal = Calendar.getInstance()
+	cal.setTimeInMillis(System.currentTimeMillis())
+	val presentHour = cal.get(Calendar.HOUR_OF_DAY)
+	val minHours = presentHour - input
+	val presentDate = new Date(cal.getTimeInMillis)
+	if(DateUtils.isSameDay(presentDate,inputDate)){
+	 if(hour&lt;=presentHour &amp;&amp; hour&gt;=minHours){
+	  true
+	   }else{
+		false
+	   }
+	 }else{
+		false
+	 }
+  }
+</code>
+</pre>
+
+<p>The query to get the hourly aggregate looks as follows</p>
+
+<pre>
+<code data-trim="" class="Java">
+ sqlContext.sql(s"""select country,sum(count) from countrystats where validHours($recentHours,date,hour) 
+   group by country""").map(output=&gt;{
+	 output(0)+"\t"+output(1)
+ })
+</code>
+</pre>
+
+<p>If you observe in the above query we have a placeholder <em>$recentHours</em> where user can give input. This denotes the number of recent hours user is interested to get results.</p>
+
+<h2 id="hourly-aggregation-for-a-day">Hourly aggregation for a day</h2>
+
+<p>In this aggregate we want to show the count of an aggregate grouped by hours for a given day. As this is a straight forward problem we can directly use sql capabilites to show the results. The query looks as shown below.</p>
+
+<pre>
+<code data-trim="" class="Java">
+  %sql select hour,country,sum(count) as count from countrystats where date=${Input} group by hour,country
+</code>
+</pre>
+
+<p>Here also we have a place holder ${Input} which is where user can enter date for which report will be displayed.</p>
+
+<h2 id="weeklymonthly-aggregation">Weekly/Monthly aggregation</h2>
+
+<p>Similarly we will have two more queries for weekly and monthly aggregation.</p>
+
+<pre>
+<code data-trim="" class="Java">
+  %sql select weekofyear(date) as week,country,sum(count) as count from countrystats group by weekofyear(date),country
+  %sql select month(date) as month,country,sum(count) as count from countrystats group by month(date),country
+</code>
+</pre>
+
+<p>One thing to be observed in this case is,  we are using all the UDFs available in spark  directly in Zeppelin SQL prompt without any changes. This shows that how Zeppelin along with Spark, is easy to use and yet powerful for visualizing Bigdata.</p>
+
+<p>For complete code related to zeppelin, refer to <a href="https://github.com/Shasidhar/sensoranalytics/blob/kafka/core/src/main/resources/zepplin.txt">Zeppelin.txt</a></p>
+
+<p>This completes one complete iteration of our whole project. Till now we have discussed about reading and writing results with files using spark streaming file APIs. Along with usage of zeppelin to fetch these results and show in charts. 
+So, next step in the series would be to integrate Kafka into the system.</p>
+{% endraw %}

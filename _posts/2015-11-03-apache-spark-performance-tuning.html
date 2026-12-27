@@ -1,0 +1,107 @@
+---
+layout: post
+title: "Apache Spark Performance Tuning"
+date: 2015-11-03
+permalink: "/spark/2015/11/03/apache-spark-performance-tuning.html"
+description: "As we all know Apache Spark is the most popular framework now a days for Big Data solutions, in this blog we will try to analyse different key factors that can be used..."
+---
+{% raw %}
+<p>As we all know Apache Spark is the  most popular framework now a days for Big Data solutions, in this blog we will try to analyse different key factors that can be used to improve the performance of Spark applications in production.</p>
+
+<p>Below factors play vital role in improving performance of Spark applications.</p>
+
+<h2 id="quantity-of-the-data-shuffled">Quantity of the data shuffled</h2>
+
+<p>As we know, shuffle is the most costly operation in Spark which involves movement of the data in the cluster. You should always try to decrease size of data for shuffling to increase application performance. One common solution to achieve this is, always filter data before shuffle phase rather than after.</p>
+
+<h2 id="degree-of-parallelism">Degree of Parallelism</h2>
+
+<p>Always try to avoid the empty partitions. Generally if we have a filtering operation the result of the filtering operation reduces the size of data. If the filter operation is explicitly selective then there is always a chance that filtering operation ends up giving some of the partitions with very less data or sometimes no data. As soon as the size of data per partition decreases the situation arises where, time to launch the tasks for the empty partitions becomes overhead and reduces the performance significantly. Solution here is to use coalesce operation and reduce number of partitions after filtering.</p>
+
+<p>If your job is taking a long time and your cluster is not utilised completely, try to use <strong>repartition</strong> operation. Repartitioning allows you to increase/decrease the number of partitions of your job. In this case try to increase the number of partitions so that cluster is used efficiently. It might be expensive operation because when you call repartition some data is shuffled across the cluster. But if the operation you are doing is expensive and if you can use your empty cluster cores to parallelise the process, it can be beneficiary to call <strong>repartition</strong> on your data.</p>
+
+<h2 id="choice-of-serializer">Choice of serializer</h2>
+
+<p>In spark serialization happens whenever we perform <strong>*cache</strong> and <strong>shuffle</strong> operations. As I have already mentioned shuffle is the most costly operation in Spark. By default Spark uses java serialization which is very robust and has support for all types of data but it is very slow. Apart from this, spark has built in support for Kryo serialization. Kryo serialization is faster and has out of the box support inside Spark. To use it follow the below steps</p>
+
+<ul>
+  <li>Change the spark configuration settings to use <strong>Kryo</strong> serializer.</li>
+</ul>
+
+<pre>
+<code data-trim="" class="scala">
+ val conf = new SparkConf()
+ conf.set("spark.serializer","org.apache.spark.serializer.KryoSerializer")
+</code>
+</pre>
+
+<ul>
+  <li>Register all the classes which are serialized. Registration helps kryo to reduce the amount of metadata written as part of the serialization and decreases unwanted overhead. This adds up some of the boiler plate code inside your application.</li>
+</ul>
+
+<pre>
+<code data-trim="" class="scala">
+ conf.set("spark.kryo.registrattionRequired","true")
+ conf.registerKryoClasses(Array(classOf[*yourClass*],classOf[*yourClass1*]))
+</code>
+</pre>
+
+<h2 id="cache-format">Cache Format</h2>
+
+<p>In Spark whenever we cache the data it is stored using <strong>MEMORY_ONLY</strong> level in the form of deserialized JVM objects. This is very fast in the performance perspective, because it can be retrieved directly without any cost. It has some side effects, one of them being increase in the GC pressure as there is lot of data sitting inside your cache.</p>
+
+<p>To reduce the side effects of <em>cache</em> spark provides two more levels of caching.</p>
+
+<ul>
+  <li>
+    <p>MEMORY_ONLY_SER - This mode decreases GC problems by saving all of the objects in serialized format as one object from the perspective of java memory management. The only trade off here is, since data is stored in serialized format spark does deserialization on the fly to access data. This can be quite time consuming than the other one.</p>
+  </li>
+  <li>
+    <p>MEMORY_AND_DISK - It avoids recomputation of the cached data whenever we access the data from disk. The only trade off here is , since we are hitting disk for the data it will be slow.</p>
+  </li>
+</ul>
+
+<h2 id="other-aspects">Other aspects</h2>
+
+<ul>
+  <li>
+    <p>Even though spark is a horizontally scalable engine, it is good to have more number of executors with optimal heap size rather than having executors with more memory. The optimum size of an executor is 64GB.</p>
+  </li>
+  <li>
+    <p>Use LZF compression to improve shuffle performace.</p>
+  </li>
+</ul>
+
+<pre>
+<code data-trim="" class="Scala">
+ conf.set("spark.io.compression.codec","lzf")
+</code>
+</pre>
+
+<ul>
+  <li>Turn on speculative execution to help prevent stragglers.</li>
+</ul>
+
+<pre>
+<code data-trim="" class="Scala">
+ conf.set("spark.speculation","true")
+</code>
+</pre>
+
+<ul>
+  <li>Make sure spark has enough disks to store the shuffled data. Normally spark tries to move data across disks if memory runs out. It is set using following properties</li>
+</ul>
+
+<ol>
+  <li>
+    <p>In YARN mode, inherits YARN’s local directories</p>
+  </li>
+  <li>
+    <p>SPARK_LOCAL_DIRS in mesos/standalone mode</p>
+  </li>
+</ol>
+
+<p><strong>Note</strong> All the above mentioned tweaks may not yield performance improvement in every spark application. The main aim of this blog is to provide an overview of pinpoints where one can improve the performance of spark application.</p>
+
+<p>Hope you enjoyed reading this blog and it benefits you.</p>
+{% endraw %}

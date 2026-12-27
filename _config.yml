@@ -1,0 +1,10 @@
+title: Shasidhar Eranti
+description: Shasidhar Eranti leads data and AI specialist architects at Databricks in Amsterdam. Talks, blog and experience.
+url: https://shasidhar.github.io
+baseurl: ""
+timezone: Europe/Amsterdam
+email: shashidhar.e@gmail.com
+linkedin: https://www.linkedin.com/in/shasidhares
+github: https://github.com/Shasidhar
+disqus: shashidhare
+exclude: [README.md, LICENSE]
