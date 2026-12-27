@@ -7,7 +7,6 @@
   logos: [plane, databricks]
   links:
     - {label: Video, url: "https://www.youtube.com/watch?v=IMsSqP2SSyI"}
-    - {label: Session, url: "https://www.databricks.com/dataaisummit/session/schiphol-groups-transformation-unity-catalog"}
 - title: "Serverless Streaming Pipelines: Integrating Delta Live Tables, Kafka, and Serverless Architectures"
   short: Serverless Streaming Pipelines with Delta Live Tables and Kafka
   event: Current Bengaluru 2025
