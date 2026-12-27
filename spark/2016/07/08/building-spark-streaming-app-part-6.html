@@ -177,7 +177,7 @@
             </small> -->
           </h4>
 
-          <p>In previous <a href="http://shashidhare.com/spark/2016/07/08/building-spark-streaming-app-part-5.html">blog</a> we discussed about how we integrate kafka to our streaming engine as input source. Now our aim is to  handle output source in a better way ,where we are still using files. From our last blog we understood that using files in a production system always creates a latency. So ,in our case we actually need a NoSQL database to store our results from streaming engine. In our case we will be using Cassandra.</p>
+          <p>In previous <a href="https://shasidhar.github.io/spark/2016/07/08/building-spark-streaming-app-part-5.html">blog</a> we discussed about how we integrate kafka to our streaming engine as input source. Now our aim is to  handle output source in a better way ,where we are still using files. From our last blog we understood that using files in a production system always creates a latency. So ,in our case we actually need a NoSQL database to store our results from streaming engine. In our case we will be using Cassandra.</p>
 
 <h3 id="why-to-use-cassandra">Why to use Cassandra?</h3>
 <p>Cassandra is the most widely used distributed data source in the industry. It can scale out very easily and handle huge amounts of data transfer very efficiently. In our case we need a better mechanism than files to over come latency of the reporting induced by files. WIth files as output , we always need a full file scan to retrieve results and we cannot directly do lookups.</p>
@@ -194,7 +194,7 @@
 
 <p>Now let’s directly get into the business of working with cassandra. If we see our previous results that we have generated using files we generated hourly aggregations for different groups like city, state and country. Similarly we will have these hourly aggregations here also but as a tables inside cassandra now.</p>
 
-<p>In my <a href="http://shashidhare.com/spark/2016/05/08/building-spark-streaming-app-part-2.html">second blog</a> of this series we have discussed our output results will be three tables with following structure.</p>
+<p>In my <a href="https://shasidhar.github.io/spark/2016/05/08/building-spark-streaming-app-part-2.html">second blog</a> of this series we have discussed our output results will be three tables with following structure.</p>
 
 <ol>
   <li>CountryWiseStats - (datetime,country.count)</li>
