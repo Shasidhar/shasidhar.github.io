@@ -6,6 +6,13 @@
     - {title: Resident Solutions Architect, dates: April 2020 to February 2022, note: Embedded with European engineering teams building data platforms on AWS and Azure.}
     - {title: Senior Technical Solutions Engineer, dates: June 2018 to March 2020, note: Resolved complex Spark and cloud incidents.}
     - {title: "Big Data Engineer, eMudhra", dates: November 2017 to May 2018, note: Contractor for Databricks in Bengaluru.}
+  awards:
+    - {name: "President's Club", year: 2024}
+    - {name: Data Engineer Professional, year: 2023}
+    - {name: Data Engineer Associate, year: 2023}
+    - {name: Machine Learning Associate, year: 2023}
+    - {name: Generative AI Fundamentals, year: 2023}
+    - {name: Certified Developer for Apache Spark 2.x, year: 2018}
 - org: Data Mantra
   years: 2015 to 2017
   roles:
@@ -14,6 +21,8 @@
   years: 2012 to 2015
   roles:
     - {title: Senior big data developer, dates: November 2012 to October 2015, note: "Led work on recommendation engines and predictive log analytics, and adopted Spark early."}
+  awards:
+    - {name: "Winner, Big Data Hackathon at Big Data Tech Conclave"}
 - org: Tata Consultancy Services
   years: 2011 to 2012
   roles:

@@ -53,7 +53,9 @@ hero: true
 {% for job in site.data.experience %}<div class="job" id="job-{{ forloop.index }}">
 <h3>{{ job.org }}</h3>
 {% for role in job.roles %}<div class="role"><h4>{{ role.title }}</h4><p class="muted">{{ role.dates }}</p><p>{{ role.note }}</p></div>
-{% endfor %}</div>
+{% endfor %}{% if job.awards %}<div class="awards"><h4>{% if forloop.first %}Awards and certifications{% else %}Award{% endif %}</h4>
+<ul>{% for award in job.awards %}<li>{{ award.name }}{% if award.year %} <span>{{ award.year }}</span>{% endif %}</li>{% endfor %}</ul></div>
+{% endif %}</div>
 {% endfor %}</div>
 <script>
 (function () {

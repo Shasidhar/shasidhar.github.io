@@ -82,6 +82,11 @@ a:hover{color:#732a17}
 .role{margin-top:24px}
 .role h4{font-size:18px;font-weight:600}
 .role p{font-size:17px}
+.awards{margin-top:32px;padding-top:26px;border-top:1px solid #ecd3c1}
+.awards h4{font-size:18px;font-weight:600}
+.awards ul{list-style:none;padding:0;margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.awards li{padding:8px 14px;border-radius:9px;background:#fff;font-size:16px;line-height:1.35}
+.awards span{color:var(--soft)}
 
 .list,.posts{list-style:none;padding:0}
 .list li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 28px;padding:16px 0;border-bottom:1px solid #a9b896}
