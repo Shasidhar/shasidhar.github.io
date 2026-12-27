@@ -10,7 +10,7 @@
 				<title>Structured Streaming with Kafka - Advanced</title>
 				
 				
-					<description>&lt;p&gt;In the last blog we discussed about different ways to interact with Kafka using Spark Structured Streaming APIs.In this blog we will check out more details of the API and also different types of functionalities we get from the new API. If you haven’t read last blog, I suggest you to go through &lt;a href=&quot;http://shashidhare.com/spark,/kafka/2017/01/14/spark-structured-streaming-with-kafka-basic.html&quot;&gt;Structured Streaming with Kafka - Basics&lt;/a&gt; before going forward.&lt;/p&gt;
+					<description>&lt;p&gt;In the last blog we discussed about different ways to interact with Kafka using Spark Structured Streaming APIs.In this blog we will check out more details of the API and also different types of functionalities we get from the new API. If you haven’t read last blog, I suggest you to go through &lt;a href=&quot;https://shasidhar.github.io/spark,/kafka/2017/01/14/spark-structured-streaming-with-kafka-basic.html&quot;&gt;Structured Streaming with Kafka - Basics&lt;/a&gt; before going forward.&lt;/p&gt;
 
 </description>
 				
@@ -36,7 +36,7 @@
 				<title>Building Spark Streaming App - Part 6 (Cassandra Integration)</title>
 				
 				
-					<description>&lt;p&gt;In previous &lt;a href=&quot;http://shashidhare.com/spark/2016/07/08/building-spark-streaming-app-part-5.html&quot;&gt;blog&lt;/a&gt; we discussed about how we integrate kafka to our streaming engine as input source. Now our aim is to  handle output source in a better way ,where we are still using files. From our last blog we understood that using files in a production system always creates a latency. So ,in our case we actually need a NoSQL database to store our results from streaming engine. In our case we will be using Cassandra.&lt;/p&gt;
+					<description>&lt;p&gt;In previous &lt;a href=&quot;https://shasidhar.github.io/spark/2016/07/08/building-spark-streaming-app-part-5.html&quot;&gt;blog&lt;/a&gt; we discussed about how we integrate kafka to our streaming engine as input source. Now our aim is to  handle output source in a better way ,where we are still using files. From our last blog we understood that using files in a production system always creates a latency. So ,in our case we actually need a NoSQL database to store our results from streaming engine. In our case we will be using Cassandra.&lt;/p&gt;
 
 </description>
 				
@@ -49,7 +49,7 @@
 				<title>Building Spark Streaming App - Part 5 (Kafka Integration)</title>
 				
 				
-					<description>&lt;p&gt;In previous &lt;a href=&quot;http://shashidhare.com/spark/2016/05/19/building-spark-streaming-app-part-4.html&quot;&gt;blog&lt;/a&gt; we discussed about how we integrate zeppelin to our streaming processing engine for visualizing the results. 
+					<description>&lt;p&gt;In previous &lt;a href=&quot;https://shasidhar.github.io/spark/2016/05/19/building-spark-streaming-app-part-4.html&quot;&gt;blog&lt;/a&gt; we discussed about how we integrate zeppelin to our streaming processing engine for visualizing the results. 
 As we have a completely working streaming application, from this blog let’s see how to productionize the application by solving some critical pieces of the system.&lt;/p&gt;
 
 </description>
@@ -63,7 +63,7 @@ As we have a completely working streaming application, from this blog let’s se
 				<title>Building Spark Streaming App - Part 4 (Zeppelin Visualization)</title>
 				
 				
-					<description>&lt;p&gt;In previous &lt;a href=&quot;http://shashidhare.com/spark/2016/05/08/building-spark-streaming-app-part-2.html&quot;&gt;blog&lt;/a&gt; we discussed about how we populate the results in output file. As I mentioned in last blog , we will be discussing about how we show the results to the business user. In my first blog of the series we decided to use Zepplin as an interface to show end results. So, let’s see how we show results in Zepplin.&lt;/p&gt;
+					<description>&lt;p&gt;In previous &lt;a href=&quot;https://shasidhar.github.io/spark/2016/05/08/building-spark-streaming-app-part-2.html&quot;&gt;blog&lt;/a&gt; we discussed about how we populate the results in output file. As I mentioned in last blog , we will be discussing about how we show the results to the business user. In my first blog of the series we decided to use Zepplin as an interface to show end results. So, let’s see how we show results in Zepplin.&lt;/p&gt;
 
 </description>
 				
@@ -76,7 +76,7 @@ As we have a completely working streaming application, from this blog let’s se
 				<title>Building Spark Streaming App - Part 3 (First Iteration)</title>
 				
 				
-					<description>&lt;p&gt;In previous &lt;a href=&quot;http://shashidhare.com/spark/2016/05/08/building-spark-streaming-app-part-2.html&quot;&gt;blog&lt;/a&gt; we have discussed  about data formats we are dealing with and the results we have to generate. In this blog we will focus on implementing the same. Let’s see the first method of implementation, i.e.  &lt;strong&gt;&lt;em&gt;Iteration 1&lt;/em&gt;&lt;/strong&gt;. Going forward, we will discuss on required changes on this implementation and need for the changes. 
+					<description>&lt;p&gt;In previous &lt;a href=&quot;https://shasidhar.github.io/spark/2016/05/08/building-spark-streaming-app-part-2.html&quot;&gt;blog&lt;/a&gt; we have discussed  about data formats we are dealing with and the results we have to generate. In this blog we will focus on implementing the same. Let’s see the first method of implementation, i.e.  &lt;strong&gt;&lt;em&gt;Iteration 1&lt;/em&gt;&lt;/strong&gt;. Going forward, we will discuss on required changes on this implementation and need for the changes. 
 &lt;strong&gt;Streaming Components&lt;/strong&gt;&lt;/p&gt;
 
 </description>
@@ -90,7 +90,7 @@ As we have a completely working streaming application, from this blog let’s se
 				<title>Building Spark Streaming App - Part 2 (Data Format,Types of Aggregations)</title>
 				
 				
-					<description>&lt;p&gt;In previous &lt;a href=&quot;http://shashidhare.com/spark/2016/04/08/building-spark-streaming-app-part-1.html&quot;&gt;blog&lt;/a&gt; we have discussed  about application, a brief overview of the business problem and high level requirements. In this blog we will focus on specifics like what is the required data format? What are the types of aggregations we are interested in?&lt;/p&gt;
+					<description>&lt;p&gt;In previous &lt;a href=&quot;https://shasidhar.github.io/spark/2016/04/08/building-spark-streaming-app-part-1.html&quot;&gt;blog&lt;/a&gt; we have discussed  about application, a brief overview of the business problem and high level requirements. In this blog we will focus on specifics like what is the required data format? What are the types of aggregations we are interested in?&lt;/p&gt;
 
 </description>
 				
