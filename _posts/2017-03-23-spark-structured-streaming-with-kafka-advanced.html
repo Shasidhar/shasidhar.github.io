@@ -1,0 +1,138 @@
+---
+layout: post
+title: "Structured Streaming with Kafka - Advanced"
+date: 2017-03-23
+permalink: "/spark,/kafka/2017/03/23/spark-structured-streaming-with-kafka-advanced.html"
+description: "In the last blog we discussed about different ways to interact with Kafka using Spark Structured Streaming APIs.In this blog we will check out more details of the API..."
+---
+{% raw %}
+<p>In the last blog we discussed about different ways to interact with Kafka using Spark Structured Streaming APIs.In this blog we will check out more details of the API and also different types of functionalities we get from the new API. If you haven’t read last blog, I suggest you to go through <a href="https://shasidhar.github.io/spark,/kafka/2017/01/14/spark-structured-streaming-with-kafka-basic.html">Structured Streaming with Kafka - Basics</a> before going forward.</p>
+
+<p>There are three different variations for creating Kafka streams using structured streaming APIs. They are :</p>
+
+<ol>
+  <li>Using <em>subscribe</em></li>
+  <li>Using <em>subscribePattern</em></li>
+  <li>Using <em>assign</em></li>
+</ol>
+
+<p>Let’s go through one by one in detail</p>
+
+<h2 id="using-subscribe">Using <em>subscribe</em></h2>
+<p>This is the easiest way to create a kafka stream, we just need to give comma separated topic list while creating stream.</p>
+
+<pre>
+<code data-trim="" class="java">
+    val spark = SparkSession
+      .builder()
+      .appName("Spark structured streaming Kafka example")
+      .master("local")
+      .getOrCreate()
+
+    val inputstream = spark.readStream
+        .format("kafka")
+        .option("kafka.bootstrap.servers", "localhost:9092")
+        .option("subscribe", "blog")
+        .load()     
+</code>
+</pre>
+
+<h2 id="using-subscribepattern">Using <em>subscribePattern</em></h2>
+<p>Here we can specify a regex to match topic names in kafka servers. All the topics matched by regex will be used to create data stream.</p>
+
+<pre>
+<code data-trim="" class="java">
+    val spark = SparkSession
+      .builder()
+      .appName("Spark structured streaming Kafka example")
+      .master("local")
+      .getOrCreate()
+
+    val inputstream = spark.readStream
+        .format("kafka")
+        .option("kafka.bootstrap.servers", "localhost:9092")
+        .option("subscribePattern", "\Mi\S*")
+        .load()     
+</code>
+</pre>
+
+<p>This will fetch data from all the topics with names starting from <em>Mi</em>.</p>
+
+<h2 id="using-assign">Using <em>assign</em></h2>
+<p>This is the most efficient in the perspective of selecting the partitions from kafka topics. In <em>assign</em> we can specify the partition numbers explicitly to fetch data from the topics. It is not directly possible with the DStream APIs which gives more power to the developer to go into the partition level selection while fetching data from Kafka topics.</p>
+
+<pre>
+<code data-trim="" class="java">
+    val spark = SparkSession
+      .builder()
+      .appName("Spark structured streaming Kafka example")
+      .master("local")
+      .getOrCreate()
+
+    val inputstream = spark.readStream
+        .format("kafka")
+        .option("kafka.bootstrap.servers", "localhost:9092")
+        .option("assign", "{\"topicA\":[0,1],\"topicB\":[2,4]}")
+        .load()     
+</code>
+</pre>
+
+<p>We need to specify the topic partitions in a JSON string format.</p>
+
+<h2 id="offset-management-with-structured-streams">Offset Management with Structured Streams</h2>
+
+<p>Now that we have seen different ways of creating kafka streams, let’s go one level down into kafka offsets. To understand better, I will do a comparison of old DStream API way of fetching data from specific offset with new APIs</p>
+
+<h3 id="in-dstream-api">In DStream API</h3>
+<p>In DStream API we have the flexibility of fetching data from the selective offset in kafka topic by only using Kafka Direct stream API. We have to create a map of topics and partitions first, then use this Map while creating the Kafka direct stream</p>
+
+<pre>
+<code data-trim="" class="java">
+    val topicPartitionTuple = new TopicPartition("topicOne", 1)
+    val topicPartitionMap = Map[TopicPartition,Long](topicPartitionTuple-&gt; 0)
+
+    val data = KafkaUtils.createDirectStream[String, String](
+      ssc,
+      PreferConsistent,
+      Assign[String, String](Array(topicPartitionTuple).toIterable,
+       kafkaMap, topicPartitionMap)
+    )  
+</code>
+</pre>
+
+<p>In the above code snippet, we have two numbers 1 and 0. 1 represents the parition number of topic and 0 represents the offset for the partition 1. As we see, this is not very clearly  straight forward. 
+####In Structured Streaming API
+Once you come to structured streaming API, it’s pretty easy to achieve the above mentioned scenario. We can easily specify everything in a JSON string and create the data stream from the specific partitions and specific offsets for the topic.</p>
+
+<pre>
+<code data-trim="" class="java">
+    val spark = SparkSession
+      .builder()
+      .appName("Spark structured streaming Kafka example")
+      .master("local")
+      .getOrCreate()
+
+    val inputstream = spark.readStream
+        .format("kafka")
+        .option("kafka.bootstrap.servers", "localhost:9092")
+        .option("subscribe", "blog")
+        .option("startingOffsets", "{\"blog\":{\"0\":23,\"1\":-1}}")
+        .load()     
+</code>
+</pre>
+
+<p>Here we have to use <em>startionOffsets</em> option, it takes a JSON formatted string of topic name with pairs of paritons and respective offsets. If you don’t want to specify this type of offsets , you can just have <em>earliest or latest</em> as value for <em>startionOffsets</em> option.</p>
+
+<p>Along with the above mentioned features in Structured Streaming API for Kafka, there are some interesting new options available. I will explain briefly about them in below section</p>
+
+<ol>
+  <li>
+    <p><em>failOnDataLoss</em> - This will fail your query when data is not received from kafka. This is a good option for the program to detect failure in source. We can use this to easily determine where the problem lies, this was a difficult situation in old APIs to have.</p>
+  </li>
+  <li>
+    <p><em>maxOffsetsPerTrigger</em> - As the name suggests we can control the number of offsets in trigger interval. You have to remember if we don’t set this value we will hit bottlenecks in the data processing. It is an efficient option in a way from which we can control the overloading of the data in spark streaming programs.</p>
+  </li>
+</ol>
+
+<p>Hope this blog helps you to know more about Structured Streaming APIs on Kafka. It is clearly reflected in the APIs that, using Structured Streaming APIs we can easily create the next level of streaming applications by having Kafka as a streaming data source</p>
+{% endraw %}

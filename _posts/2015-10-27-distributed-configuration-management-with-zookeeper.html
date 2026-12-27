@@ -1,0 +1,74 @@
+---
+layout: post
+title: "Zookeeper - Dynamic Configuration Source with Archaius"
+date: 2015-10-27
+permalink: "/zookeeper/2015/10/27/distributed-configuration-management-with-zookeeper.html"
+description: "Dynamic configuration is the ability to change the configuration while system is running. Archaius is the configuration management library which can retrieve properties..."
+---
+{% raw %}
+<p>Dynamic configuration is the ability to change the configuration while system is running. Archaius is the configuration management library which can retrieve properties from several sources and load them into the system dynamically.For a distributed system Apache Zookeeper is the default coordination service. This blog shows</p>
+
+<p><em>How can we create custom listeners for the changes in zookeeper configuration using Zookeeper Watches</em></p>
+
+<p>To accomplish the above task we need to have to components</p>
+
+<ul>
+  <li>ZookeeperConfigSource</li>
+  <li>ZookeeperUpdateListener</li>
+</ul>
+
+<p>Project code can be accessed in <a href="https://github.com/Shasidhar/zookeeper_dynamic_config_source_with_archaius">GitHub</a></p>
+
+<h2 id="zookeeperconfigsource">ZookeeperConfigSource</h2>
+
+<p>Here we are going to use apache curator framework for zookeeper related operations. We need to specify parent node,like <code>/&lt;app&gt;/config</code> as the root node which acts as a parent for all configurations. As you know the data in zookeeper is stored in <code>ZNodes</code> and each <code>ZNode</code> is a node in Zookeeper’s tree similar to a filesystem.</p>
+
+<p>This component initiates listeners on the node specified above with the curator client. By doing so, we can get an update in the listeners whenever data changes under <code>/&lt;app&gt;/config</code>. To accomplish this we use <code>PathChildrenCache</code> recipe from curator framework. This recipe allows us to have listeners and customize them.</p>
+
+<p>Steps:</p>
+
+<ul>
+  <li>Create a Zookeeper Config Source of type <code>WatchedConfigurationSource</code> provided by Archaius.</li>
+  <li>Override 3 methods <code>getCurrentData</code>,<code>addUpdateListener</code>,<code>addUpdateListener</code></li>
+  <li>Define a method to catch different actions and trigger an event</li>
+</ul>
+
+<p>Refer <a href="https://github.com/Shasidhar/zookeeper_dynamic_config_source_with_archaius/blob/master/src/main/scala/com/shashidhar/zookeeper/ZookeeperConfigSource.scala">ZookeeperConfigSource</a> for code.</p>
+
+<h2 id="zookeeperupdatelistener">ZookeeperUpdateListener</h2>
+<p>We need to extend <code>WatchedUpdateListener</code> interface provided by archaius library and override <code>updateConfiguration</code> method.When ever a change occurs in the source on which this listener is configured the <code>updateConfiguration</code> event is trigerred.</p>
+
+<p>Steps:</p>
+
+<ul>
+  <li>Create a listener for ZookeeperConfigSource</li>
+  <li>Start the listeners for ZookeeperConfigSource</li>
+  <li>Listen for updates in <code>updateConfiguration</code>.</li>
+  <li>Perform requried action in <code>updateConfiguration</code> method.</li>
+</ul>
+
+<p>Refer <a href="https://github.com/Shasidhar/zookeeper_dynamic_config_source_with_archaius/blob/master/src/main/scala/com/shashidhar/zookeeper/ZookeeperUpdateListener.scala">ZookeeperUpdateListener</a> for code.</p>
+
+<p>Finally we have to bind the Source and Listener.</p>
+
+<pre>
+<code data-trim="" class="Scala">
+
+    object ZookeeperMain {
+      def main(args: Array[String]) {
+        //root node on which we want to listen
+        val zkConnectionString = "/<app>/config"
+        //Create curator client for the zookeeper
+        val client = CuratorFrameworkFactory.newClient(zkConnectionString,
+        new ExponentialBackoffRetry(1000, 3))
+        //Create zookeeper source
+        val source = new ZookeeperConfigSource(client,zkConnectionString)
+        //Create listener object
+        val listener = new ZookeeperUpdateListener(source)
+        listener.init()
+      }
+    }
+
+
+</app></code></pre>
+{% endraw %}

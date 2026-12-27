@@ -1,0 +1,95 @@
+---
+layout: post
+title: "Understanding Mapreduce idea"
+date: 2015-01-31
+permalink: "/hadoop/2015/01/31/understanding-mapreduce-idea-.html"
+description: "In my previous blog we have seen about the concept of Map reduce. This blog illustrates how the idea of Mapreduce can be achieved in simple java programs and then we..."
+---
+{% raw %}
+<p>In my previous blog we have seen about the concept of Map reduce. This blog illustrates how the idea of Mapreduce can be achieved in simple java programs and then we take a step ahead to understand how it is implemented in hadoop. It lays out the different components of hadoop Mapreduce implementation for better understanding. Now, let’s go further and understand the idea of Map reduce by writing simple java program and analyse the solution.</p>
+
+<p>Lets take a problem statement we want to solve to understand Map Reduce.</p>
+
+<p><strong><em>Problem Statement : Given a collection of sales find frequency of each item</em></strong></p>
+
+<p>We will have three different implementations of solving the problem mentioned above.</p>
+
+<h3 id="solution-1--simple-java-way">Solution 1 : Simple Java way</h3>
+
+<p>Take the input file.Parse each line of sale and add each item to the HashMap&lt;String,Long&gt;.If the item alredy presents in map increase the count for the item in HashMap</p>
+
+<pre>
+<code data-trim="" class="scala">
+
+  String filePath = args[0];
+  BufferedReader bufferedReader = new BufferedReader(new FileReader(filePath));
+  String line;
+  Map&lt;String,Long&gt; countValues = new HashMap&lt;String,Long&gt;();
+      while ((line=bufferedReader.readLine())!=null) {
+          String columns[] = line.split(",");
+          String item = columns[2];
+          if(!countValues.containsKey(item)){
+                countValues.put(item,1L);
+          } else {
+             long currentCount = countValues.get(item);
+             countValues.put(item,currentCount+1);
+           }
+          }
+  System.out.println(countValues);
+</code>
+</pre>
+
+<p>There are two issues with this approach.</p>
+
+<ul>
+  <li>It is not following mapreduce algorithm for solving the given problem</li>
+  <li>We cannot scale it for the large data.</li>
+</ul>
+
+<p>So its obvious now to have the next solution which takes mapreduce path.</p>
+
+<h3 id="solution-2--solution-using-mr-algorithm">Solution 2 : Solution using M/R algorithm</h3>
+
+<p>In highlevel <strong>MapReduce Algorithm</strong> can be described in following steps</p>
+
+<ul>
+  <li>Take each line and split into columns.</li>
+  <li>For each word output =&gt; (word,1)</li>
+  <li>Group output by key</li>
+  <li>Total all the one’s to get final sum</li>
+</ul>
+
+<p>Refer <a href="https://github.com/Shasidhar/mr_in_java/blob/master/src/main/java/com/shashidhar/mrinjava/MapReduceMain.java">MapReduceMain</a> for code.
+This is in mapreduce way but it is not yet parallel in nature.</p>
+
+<p>So next step is to implement the same idea using java threadpools.</p>
+
+<h3 id="solution-3--make-the-java-program-parallel">Solution 3 : Make the java program parallel</h3>
+
+<p>We take the same idea of solution 2 but we run two mappers now. Line number determines which mapper a line is sent for processing.All lines with linenumber less than 10 to mapper-1 and lines with linenumber more than 10 to mapper-2.</p>
+
+<p>We create a thread pool using java executer service and add our two mappers into this thread pool. Once we add our mappers we will shutdown the executor so that no other process is added to executor service.</p>
+
+<p>Next we will block the main program until all the mapper tasks are completed, since we know we should not start reduce until all map operations is done.</p>
+
+<p>Once mappers are completed we will add all the map results, and perform the group operation.
+After grouping we will perform the reduce operation.</p>
+
+<p>Refer <a href="https://github.com/Shasidhar/mr_in_java/blob/master/src/main/java/com/shashidhar/mrinjava/MapReduceMainParallel.java">MapReduceMainParallel</a> for code.</p>
+
+<p>As we observe here we still get the same result even though we run mappers in two different threads. This is the main idea behind map reduce in hadoop.</p>
+
+<p><em>So lets not waste time and start looking into the mapreduce in hadoop</em></p>
+
+<h3 id="map-reduce-in-hadoop">Map reduce in hadoop</h3>
+
+<ul>
+  <li>Phase 1: Splitting</li>
+  <li>Phase 2: Assign map tasks based on data locality</li>
+  <li>Phase 3: Map output is sorted and stored in local file system of the node to avoid un necessary replication in hdfs</li>
+  <li>Phase 4: Shuffling, as soon as one mapper writes output to local file reducer calls shuffling. Shuffling is nothing but copying the map output files to reduce instance</li>
+  <li>Phase 5: Merging , is the process of merging the map output files into one file.</li>
+  <li>Phase 6: Grouping, is the process of grouping the map output based on map output key. It generates the reducer input [mapOutputKey,List[Values]]</li>
+  <li>Phase 7: Reduce , final phase where reducer logic written by the user is applied on the each group of the unique map output key.</li>
+</ul>
+{% endraw %}

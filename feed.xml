@@ -1,142 +1,20 @@
+---
+layout: null
+sitemap: false
+---
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
-	<channel>
-		<title>Shashidhar</title>
-		<description>Blog and website of Shashidhar, blogging mainly for tech. Opinions expressed are mine.</description>
-		<link>https://shasidhare.com</link>
-		<atom:link href="https://shasidhare.com/feed.xml" rel="self" type="application/rss+xml" />
-		
-			<item>
-				<title>Structured Streaming with Kafka - Advanced</title>
-				
-				
-					<description>&lt;p&gt;In the last blog we discussed about different ways to interact with Kafka using Spark Structured Streaming APIs.In this blog we will check out more details of the API and also different types of functionalities we get from the new API. If you haven’t read last blog, I suggest you to go through &lt;a href=&quot;https://shasidhar.github.io/spark,/kafka/2017/01/14/spark-structured-streaming-with-kafka-basic.html&quot;&gt;Structured Streaming with Kafka - Basics&lt;/a&gt; before going forward.&lt;/p&gt;
-
-</description>
-				
-				<pubDate>Thu, 23 Mar 2017 15:02:27 +0530</pubDate>
-				<link>https://shasidhare.com/spark,/kafka/2017/03/23/spark-structured-streaming-with-kafka-advanced.html</link>
-				<guid isPermaLink="true">https://shasidhare.com/spark,/kafka/2017/03/23/spark-structured-streaming-with-kafka-advanced.html</guid>
-			</item>
-		
-			<item>
-				<title>Structured Streaming with Kafka - Basics</title>
-				
-				
-					<description>&lt;p&gt;In Spark latest distribution, we have got a support for Kafka over Structured Streaming APIs. I think this is the critical piece for most of the people out there who want to use/experiment with the Structured Streaming for building streaming application. Reason being, Kafka is the defacto standard to be used as a streaming source. In this blog we will discuss about how to create Streaming pipelines with Kafka using Structured Streaming APIs.&lt;/p&gt;
-
-</description>
-				
-				<pubDate>Sat, 14 Jan 2017 15:02:27 +0530</pubDate>
-				<link>https://shasidhare.com/spark,/kafka/2017/01/14/spark-structured-streaming-with-kafka-basic.html</link>
-				<guid isPermaLink="true">https://shasidhare.com/spark,/kafka/2017/01/14/spark-structured-streaming-with-kafka-basic.html</guid>
-			</item>
-		
-			<item>
-				<title>Building Spark Streaming App - Part 6 (Cassandra Integration)</title>
-				
-				
-					<description>&lt;p&gt;In previous &lt;a href=&quot;https://shasidhar.github.io/spark/2016/07/08/building-spark-streaming-app-part-5.html&quot;&gt;blog&lt;/a&gt; we discussed about how we integrate kafka to our streaming engine as input source. Now our aim is to  handle output source in a better way ,where we are still using files. From our last blog we understood that using files in a production system always creates a latency. So ,in our case we actually need a NoSQL database to store our results from streaming engine. In our case we will be using Cassandra.&lt;/p&gt;
-
-</description>
-				
-				<pubDate>Fri, 08 Jul 2016 03:02:27 +0530</pubDate>
-				<link>https://shasidhare.com/spark/2016/07/08/building-spark-streaming-app-part-6.html</link>
-				<guid isPermaLink="true">https://shasidhare.com/spark/2016/07/08/building-spark-streaming-app-part-6.html</guid>
-			</item>
-		
-			<item>
-				<title>Building Spark Streaming App - Part 5 (Kafka Integration)</title>
-				
-				
-					<description>&lt;p&gt;In previous &lt;a href=&quot;https://shasidhar.github.io/spark/2016/05/19/building-spark-streaming-app-part-4.html&quot;&gt;blog&lt;/a&gt; we discussed about how we integrate zeppelin to our streaming processing engine for visualizing the results. 
-As we have a completely working streaming application, from this blog let’s see how to productionize the application by solving some critical pieces of the system.&lt;/p&gt;
-
-</description>
-				
-				<pubDate>Fri, 08 Jul 2016 03:02:27 +0530</pubDate>
-				<link>https://shasidhare.com/spark/2016/07/08/building-spark-streaming-app-part-5.html</link>
-				<guid isPermaLink="true">https://shasidhare.com/spark/2016/07/08/building-spark-streaming-app-part-5.html</guid>
-			</item>
-		
-			<item>
-				<title>Building Spark Streaming App - Part 4 (Zeppelin Visualization)</title>
-				
-				
-					<description>&lt;p&gt;In previous &lt;a href=&quot;https://shasidhar.github.io/spark/2016/05/08/building-spark-streaming-app-part-2.html&quot;&gt;blog&lt;/a&gt; we discussed about how we populate the results in output file. As I mentioned in last blog , we will be discussing about how we show the results to the business user. In my first blog of the series we decided to use Zepplin as an interface to show end results. So, let’s see how we show results in Zepplin.&lt;/p&gt;
-
-</description>
-				
-				<pubDate>Thu, 19 May 2016 03:02:27 +0530</pubDate>
-				<link>https://shasidhare.com/spark/2016/05/19/building-spark-streaming-app-part-4.html</link>
-				<guid isPermaLink="true">https://shasidhare.com/spark/2016/05/19/building-spark-streaming-app-part-4.html</guid>
-			</item>
-		
-			<item>
-				<title>Building Spark Streaming App - Part 3 (First Iteration)</title>
-				
-				
-					<description>&lt;p&gt;In previous &lt;a href=&quot;https://shasidhar.github.io/spark/2016/05/08/building-spark-streaming-app-part-2.html&quot;&gt;blog&lt;/a&gt; we have discussed  about data formats we are dealing with and the results we have to generate. In this blog we will focus on implementing the same. Let’s see the first method of implementation, i.e.  &lt;strong&gt;&lt;em&gt;Iteration 1&lt;/em&gt;&lt;/strong&gt;. Going forward, we will discuss on required changes on this implementation and need for the changes. 
-&lt;strong&gt;Streaming Components&lt;/strong&gt;&lt;/p&gt;
-
-</description>
-				
-				<pubDate>Thu, 19 May 2016 03:02:27 +0530</pubDate>
-				<link>https://shasidhare.com/spark/2016/05/19/building-spark-streaming-app-part-3.html</link>
-				<guid isPermaLink="true">https://shasidhare.com/spark/2016/05/19/building-spark-streaming-app-part-3.html</guid>
-			</item>
-		
-			<item>
-				<title>Building Spark Streaming App - Part 2 (Data Format,Types of Aggregations)</title>
-				
-				
-					<description>&lt;p&gt;In previous &lt;a href=&quot;https://shasidhar.github.io/spark/2016/04/08/building-spark-streaming-app-part-1.html&quot;&gt;blog&lt;/a&gt; we have discussed  about application, a brief overview of the business problem and high level requirements. In this blog we will focus on specifics like what is the required data format? What are the types of aggregations we are interested in?&lt;/p&gt;
-
-</description>
-				
-				<pubDate>Sun, 08 May 2016 03:02:27 +0530</pubDate>
-				<link>https://shasidhare.com/spark/2016/05/08/building-spark-streaming-app-part-2.html</link>
-				<guid isPermaLink="true">https://shasidhare.com/spark/2016/05/08/building-spark-streaming-app-part-2.html</guid>
-			</item>
-		
-			<item>
-				<title>Building Spark Streaming App - Part 1 (Introduction to Business Case)</title>
-				
-				
-					<description>&lt;p&gt;&lt;a href=&quot;http://spark.apache.org/streaming/&quot;&gt;Spark Streaming&lt;/a&gt; is the most widely used framework to develop near real time applications in present times. It comes with lot of advantages compared to its competeting streaming frameworks available in open source world.&lt;/p&gt;
-
-</description>
-				
-				<pubDate>Fri, 08 Apr 2016 03:02:27 +0530</pubDate>
-				<link>https://shasidhare.com/spark/2016/04/08/building-spark-streaming-app-part-1.html</link>
-				<guid isPermaLink="true">https://shasidhare.com/spark/2016/04/08/building-spark-streaming-app-part-1.html</guid>
-			</item>
-		
-			<item>
-				<title>Building End to End Spark Streaming Application</title>
-				
-				
-					<description>&lt;p&gt;The below video is a recording of my talk on &lt;em&gt;Building End to End Spark Streaming Application&lt;/em&gt; in recent spark meet up. This talk is focused upon Streaming application development in Spark Streaming. Also you can see how application is evolved over a period of time along with integrations of different components with Spark Streaming. There is a special section where you can also see unit testing of Spark Streaming application.&lt;/p&gt;
-
-</description>
-				
-				<pubDate>Mon, 28 Mar 2016 03:02:27 +0530</pubDate>
-				<link>https://shasidhare.com/spark/2016/03/28/building-end-to-end-spark-streaming-application.html</link>
-				<guid isPermaLink="true">https://shasidhare.com/spark/2016/03/28/building-end-to-end-spark-streaming-application.html</guid>
-			</item>
-		
-			<item>
-				<title>Zookeeper Offset Management In Kafka Direct Stream</title>
-				
-				
-					<description>&lt;p&gt;Kafka is the most popular source for Spark streaming application because of various benefits we get from Kafka. As you know Spark streaming has the concept of &lt;strong&gt;Receivers&lt;/strong&gt; which is responsible to receive data from the input sources of any streaming application and store it in memory for processing. But there is a special approach supported by Spark Streaming engine for Kafka input source which is called as &lt;strong&gt;Direct Approach (No Receivers)&lt;/strong&gt;&lt;/p&gt;
-
-</description>
-				
-				<pubDate>Sat, 05 Mar 2016 03:02:27 +0530</pubDate>
-				<link>https://shasidhare.com/spark/2016/03/05/zookeeper-offset-management-in-kafka-direct-stream.html</link>
-				<guid isPermaLink="true">https://shasidhare.com/spark/2016/03/05/zookeeper-offset-management-in-kafka-direct-stream.html</guid>
-			</item>
-		
-	</channel>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>{{ site.title }}</title>
+<description>{{ site.description | xml_escape }}</description>
+<link>{{ site.url }}/</link>
+<atom:link href="{{ site.url }}/feed.xml" rel="self" type="application/rss+xml"/>
+{% for post in site.posts limit: 20 %}<item>
+<title>{{ post.title | xml_escape }}</title>
+<description>{{ post.content | xml_escape }}</description>
+<pubDate>{{ post.date | date: "%a, %d %b %Y %H:%M:%S %z" }}</pubDate>
+<link>{{ site.url }}{{ post.url }}</link>
+<guid isPermaLink="true">{{ site.url }}{{ post.url }}</guid>
+</item>
+{% endfor %}</channel>
 </rss>

@@ -1,0 +1,62 @@
+---
+layout: post
+title: "Building Spark Streaming App - Part 5 (Kafka Integration)"
+date: 2016-07-08
+permalink: "/spark/2016/07/08/building-spark-streaming-app-part-5.html"
+description: "In previous blog we discussed about how we integrate zeppelin to our streaming processing engine for visualizing the results. As we have a completely working streaming..."
+series_part: 5
+---
+{% raw %}
+<p>In previous <a href="https://shasidhar.github.io/spark/2016/05/19/building-spark-streaming-app-part-4.html">blog</a> we discussed about how we integrate zeppelin to our streaming processing engine for visualizing the results. 
+As we have a completely working streaming application, from this blog let’s see how to productionize the application by solving some critical pieces of the system.</p>
+
+<h2 id="why-to-use-kafka">Why to use Kafka?</h2>
+<p>One of the major drawbacks of our application is, we are reading the data through filestreams, it’s always an issue if we use files as our input source for streaming application. One of the major drawbacks of file stream is, we cannot track how much of the data is processed by the streaming application in case of application crash. In order to know how much data is exactly being processed in the streaming application ,we need an intelligent streaming data source where we should be able to track the progress.</p>
+
+<p>In order to overcome the issues which I explained above we need some intelligent input data source for our system we use Kafka. 
+Kafka is one of the most popular streaming data source available today. So what exactly is Kafka?  <strong>Apache Kafka is a publish subscribe distributing messaging system</strong>.</p>
+
+<h2 id="kafka-as-an-input-source">Kafka as an input source</h2>
+
+<p>In spark streaming we have a very good support to use Kafka as input source for streaming application. Spark has a built in support for Kafka receiver, where we can use Kafka’s topic as the source of streaming data. There are two different ways we can use Kafka as a source,</p>
+
+<ol>
+  <li>Receiver based approach</li>
+  <li>Direct approach</li>
+</ol>
+
+<p>In receiver based approach we use the traditional spark receivers to receive the data and process in spark streaming. Where as in direct approach we don’t create spark receivers, but we pull the data periodically directly from Kafka and process in spark side. With direct approach we get more advantages like <strong>Simplified paralellism</strong>, <strong>Efficiency</strong> and <strong>Exactly once semantics</strong>. For more details about the difference between these two approaches refer <a href="http://spark.apache.org/docs/latest/streaming-kafka-integration.html">Spark Streaming + Kafka Integration Guide</a></p>
+
+<h2 id="kafka-direct-receiver">Kafka direct receiver</h2>
+
+<p>In our application now it’s obvious to use Kafka direct approach. To create Kafka direct stream in spark there is a direct API.</p>
+
+<pre>
+<code data-trim="" class="Java">
+	KafkaUtils.createDirectStream[keytype, valuetype, keydecoder, valuedecoder](
+    	    streamingContext, kafkaParams, topicsSet)
+</code>
+</pre>
+
+<p>There are different parameters we need to pass in the above code snippet.</p>
+
+<ol>
+  <li><em>keytype</em> - Defines what is the type of key in Kafka topic</li>
+  <li><em>valuetype</em> - Defines what is the type of value in Kafka topic</li>
+  <li><em>keydecoder</em> - Controls how the key is decoded in spark side.</li>
+  <li><em>valuedecoder</em> - Controls how the value is decoded in spark side.</li>
+  <li><em>streamingContext</em> - It is the spark streaming context</li>
+  <li><em>kafkaParams</em> - Map of additional properties to connect with kafka. In our case we are passing <em>brokerids</em></li>
+  <li><em>topicsSet</em> - Set of topics from which we want to create input stream.</li>
+</ol>
+
+<p>The return type is a DStream[Key,Value] pair, where both key and value is of String type.</p>
+
+<p>In our earlier receiver, that is file stream we were creating only the DStream[String]. Where String will be the actual content we want. In the new receiver we wanted only DStream[String] instead of DStream[Key,Value]. So in this case we can use map operation and project only the value out of these pair to get DStream[String].</p>
+
+<p>Once we have the input DStream[String] we can use all other old code which we have for calculating the results and aggregates.</p>
+
+<p><em>For complete code refer</em> <strong><em>kafka branch</em></strong> <em>of <a href="https://github.com/Shasidhar/sensoranalytics">Sensor analytics</a> repository</em></p>
+
+<p>This completes one kafka integration with the spark streaming application. If you observe the changes we made to integrate with kafka , its only 4 or 5 lines of code change. This shows how much flexible we can be with spark and work with different parts of the application in modular way. So, next step in the series would be to integrate Cassandra into the system.</p>
+{% endraw %}

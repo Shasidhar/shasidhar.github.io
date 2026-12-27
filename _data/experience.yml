@@ -1,0 +1,24 @@
+- org: Databricks
+  years: 2017 to today
+  roles:
+    - {title: "Manager, Specialist Solutions Architects", dates: January 2025 to today, note: "Leading a team of 10+ data and AI specialists across Benelux and the Nordics, a prototype-to-production program for generative AI, and our own agent tooling."}
+    - {title: Senior Specialist Solutions Architect, dates: February 2022 to January 2025, note: "Also acting team lead for the UK, Benelux and Nordics. Wrote the streaming chapter of the Databricks Optimization Guide v2."}
+    - {title: Resident Solutions Architect, dates: April 2020 to February 2022, note: Embedded with European engineering teams building data platforms on AWS and Azure.}
+    - {title: Senior Technical Solutions Engineer, dates: June 2018 to March 2020, note: Resolved complex Spark and cloud incidents.}
+    - {title: "Big Data Engineer, eMudhra", dates: November 2017 to May 2018, note: Contractor for Databricks in Bengaluru.}
+- org: Data Mantra
+  years: 2015 to 2017
+  roles:
+    - {title: Big data consultant and trainer, dates: November 2015 to November 2017, note: "Built a Spark Streaming engine for Aurea Software's monitoring product, plus IoT and financial analytics platforms."}
+- org: Zinnia Systems
+  years: 2012 to 2015
+  roles:
+    - {title: Senior big data developer, dates: November 2012 to October 2015, note: "Led work on recommendation engines and predictive log analytics, and adopted Spark early."}
+- org: Tata Consultancy Services
+  years: 2011 to 2012
+  roles:
+    - {title: Assistant Software Engineer, dates: December 2011 to November 2012, note: Where my career started.}
+- org: University B.D.T.
+  years: 2007 to 2011
+  roles:
+    - {title: "Bachelor of Engineering, Computer Science", dates: 2007 to 2011, note: University B.D.T. College of Engineering.}

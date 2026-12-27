@@ -1,0 +1,19 @@
+name: Check site builds
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Check key pages exist
+        run: |
+          cd _site
+          for f in index.html talks/index.html blog/index.html 404.html feed.xml sitemap.xml "spark,/kafka/2017/03/23/spark-structured-streaming-with-kafka-advanced.html" "hadoop/2015/01/31/map reduce-history.html" cv/index.html; do test -s "$f" || { echo "Missing: $f"; exit 1; }; done
+          test "$(grep -c '<item>' feed.xml)" -ge 18
+          ! grep -rl '{{ \|{% ' --include=index.html .

@@ -1,0 +1,25 @@
+---
+layout: default
+---
+<article class="post">
+<header>
+<p class="muted"><a href="/blog/">Blog</a>, {{ page.date | date: "%-d %B %Y" }}</p>
+<h1>{{ page.title }}</h1>
+{% assign year = page.date | date: "%Y" | plus: 0 %}{% if year < 2018 %}<p class="old">This post is from {{ year }}. The tools it covers have changed since then.</p>{% endif %}
+</header>
+<div class="prose">
+{{ content }}
+</div>
+<nav class="more" aria-label="More posts">
+{% if page.previous %}<a href="{{ page.previous.url }}"><span>Older</span>{{ page.previous.title }}</a>{% endif %}
+{% if page.next %}<a href="{{ page.next.url }}"><span>Newer</span>{{ page.next.title }}</a>{% endif %}
+</nav>
+<section class="comments" aria-label="Comments">
+<div id="disqus_thread"></div>
+<script>
+var disqus_config = function () { this.page.url = {{ site.url | append: page.url | jsonify }}; };
+(function () { var s = document.createElement('script'); s.src = 'https://{{ site.disqus }}.disqus.com/embed.js'; s.setAttribute('data-timestamp', +new Date()); document.body.appendChild(s); })();
+</script>
+<noscript>Turn on JavaScript to see the comments.</noscript>
+</section>
+</article>

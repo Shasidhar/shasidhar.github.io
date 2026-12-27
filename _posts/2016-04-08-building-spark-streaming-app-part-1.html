@@ -1,0 +1,50 @@
+---
+layout: post
+title: "Building Spark Streaming App - Part 1 (Introduction to Business Case)"
+date: 2016-04-08
+permalink: "/spark/2016/04/08/building-spark-streaming-app-part-1.html"
+description: "Spark Streaming is the most widely used framework to develop near real time applications in present times. It comes with lot of advantages compared to its competeting..."
+series_part: 1
+series_title: "Building a Spark Streaming App, in six parts"
+---
+{% raw %}
+<p><a href="http://spark.apache.org/streaming/">Spark Streaming</a> is the most widely used framework to develop near real time applications in present times. It comes with lot of advantages compared to its competeting streaming frameworks available in open source world.</p>
+
+<p>I am starting a new blog series in which I will be discussing about development of real-time application in Spark Streaming and  various aspects of Streaming application, starting from high level Business use case of client to in-depth coding samples.</p>
+
+<p>Whenever we think of any software application it is obvious that we cannot achieve every requirement with one single software tool. In the similar grounds, for our streaming application we will not only look into the spark streaming framework, we will also sneak a peek into other frameworks like <a href="http://kafka.apache.org/">Apache Kafka</a>,<a href="http://cassandra.apache.org/">Apache Cassandra</a> and <a href="https://zeppelin.incubator.apache.org/">Apache Zeppelin</a>.</p>
+
+<p>Before starting of the series, I would like to mention about audience . Since this is a real application development it is good if you have prior knowledge about basics of Spark Streaming. A basic idea about streaming applications also would be helpful to get better understanding.</p>
+
+<p>In this first blog I will be discussing about what is the real use case we are dealing in this series. The problem we are trying to solve can be called as <strong>Real Time log analysis</strong>.</p>
+
+<p><strong><em>Existing Business</em></strong></p>
+
+<p>Our client is a large Wi-Fi hotspot provider and installer in public spaces across US. Since it is a consumer oriented business they need to have a good application which can give valuable insights about users of their hotspot devices. Initially it was started as a batch system where data is collected for one full day and analysis is run overnight to get insights on next day.</p>
+
+<p><strong><em>Problems in Existing System</em></strong></p>
+
+<ol>
+  <li>Batch system results was not much helpful to make decisions for the business</li>
+  <li>As more and more hot spots are getting installed and company started to expand the existing analytical system was not able to handle the large data loads</li>
+  <li>Number of users using the hotspot for internet connectivity started to decrease over a period of time, and lot of users failed to login to the Wi-Fi network.</li>
+</ol>
+
+<p><strong><em>New system needs</em></strong></p>
+
+<p>Now it’s obvious that there is a need for real time analytical engine which can give better idea of the system rather than having a batch system which provides analytics in a delay of one day. For this kind of real-time/streaming systems Spark Streaming is the best choice to accomplish the requirements.</p>
+
+<p>Along with the ability to get the insights of the system in real time there is a big need of reporting system which can show the results to client in real time. To accomplish the reporting part of the requirement we will be using Zeppelin.</p>
+
+<p><strong><em>Why Spark Streaming ??</em></strong></p>
+
+<p>There are many streaming frameworks available to perform real time analytics. But why we have to go with spark streaming.</p>
+
+<ol>
+  <li>Using spark streaming it is very easy to port a batch system into streaming system.</li>
+  <li>Since spark streaming is an extension of Spark batch API, we can always provide historical data analytics in future if needed.</li>
+  <li>Spark has excellent community and support in integrations for both input data sources and output reporting engines.</li>
+</ol>
+
+<p>Now you have the idea of what is the type of requirements we are dealing here, in my upcoming  blogs I will be addressing different cases like what is the type of data , how to collect the data , how to process the data, how to store the results, how to show the results and lot more.</p>
+{% endraw %}

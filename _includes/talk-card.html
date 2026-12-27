@@ -1,0 +1,8 @@
+<li class="card {{ include.talk.colour }}">
+<div class="logos">{% for logo in include.talk.logos %}<span><img src="/img/logos/{{ logo }}.svg" alt="" width="34" height="34"></span>{% endfor %}</div>
+<div>
+<h3>{{ include.talk.short | default: include.talk.title }}</h3>
+<p>{{ include.talk.event }}</p>
+{% if include.talk.links %}<p class="links">{% for link in include.talk.links %}<a href="{{ link.url }}" aria-label="{{ link.label }}: {{ include.talk.title | escape }}">{{ link.label }}</a> {% endfor %}</p>{% endif %}
+</div>
+</li>

@@ -1,0 +1,24 @@
+---
+layout: post
+title: "Machine Learning in Spark"
+date: 2015-10-31
+permalink: "/spark/2015/10/31/machine-learning-in-spark.html"
+description: "In software industry with adoption of Hadoop, data scientists are in high demand. There is a well known fact that people from data science background always face..."
+---
+{% raw %}
+<p>In software industry with adoption of Hadoop, data scientists are in high demand. There is a well known fact that people from data science background always face difficulty to apply data science on bigdata due to lack of bigdata knowledge and people from programming background face the same when they try data science on bigdata due to lack of data science knowledge. Here we are seeing two different set of people whose end goal <strong>Machine Learning on Big Data</strong> appears similar. So we try to solve this and give you the correct steps to get started in this regard.</p>
+
+<h2 id="where-to-start-machine-learning">Where to start Machine Learning?</h2>
+
+<p>I started following Machine Learning course <a href="https://www.coursera.org/learn/machine-learning">Stanford Machine Learning</a> in coursera, where they implement ML algorithms in Octave - a tool similar to Matlab for implementing algorithms. This course covers all the basic algorithms of machine learning in great depth. Octave is not enough to get started in bigdata as it is limited . We need the something similar which can work for Big-Data . So we thought of solving the same exercises on Spark. My team from Zinnia Systems wanted to put forward our machine learning work through our <a href="https://github.com/zinniasystems/spark-ml-class">GitHub repository</a>. Our repository contains all the exercises ported from octave to spark, of the above mentioned course. I hope it will accelerate your Machine Learning on Bigdata at higher speeds, when you start learning by comparing octave and spark code.</p>
+
+<h2 id="why-spark">Why Spark?</h2>
+
+<p>With the advent of <a href="http://spark.apache.org/">Spark</a> on big-data, gap between data scientists and the programming communities started decreasing very quickly. One thing­­ that kept Spark ahead of all other big-data frameworks is its basic design ideas of framework like, high emphasis on iterative algorithms and in-memory processing to achieve the landmark “100x faster than Hadoop”. When we started working with spark we felt very much fond of RDD (Resilient Distributed Datasets) which are basically distributed immutable collections acting as basic abstraction in framework. Along with this Spark also provides more complex operations like joins , group-by and reduce-by which are very handy in forming complex model data-flows without iterations. By this time you would be aware of the fact that the most happening thing in big-data is machine learning on Spark. So, our team from Zinnia Sytems started the machine learning on Spark.</p>
+
+<h2 id="machine-learning-library-mllib">Machine Learning Library (MLLIB)</h2>
+
+<p>Everybody who tries to start using machine learning in Spark will end up in <a href="http://spark.apache.org/docs/latest/mllib-guide.html">MLLIB</a> . In fact MLLIB is the fastest growing community with more than 137 active contributors. It has already pushed Apache-Mahout to back seat in developing machine learning algorithms. MLLIB already includes algorithms like Linear Regression and Logistic Regression using Stochastic Gradient Descent, K-Means, Recommender Systems and Linear Support Vector Machines etc.It is not a better practice to start implementing the algorithms as we are seeing there are active people who are putting their work forward ,only after they test them in adequate conditions. So, here comes my team to help you in using the MLLIB from the first day. We give you the basic programs to use all algorithms in MLLIB in one shot though our repo.</p>
+
+<p><em>I hope it will be a very interesting journey. You would be amazed to start your nightmare of Machine Learning on bigdata using Spark.You must be excited to start this venture!!!!!</em></p>
+{% endraw %}
