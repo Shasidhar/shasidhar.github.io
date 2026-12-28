@@ -43,7 +43,7 @@ hero: true
 
 <section class="sage" id="blog">
 <div class="wrap band split">
-<div><h2>Blog</h2><p>Notes from building data systems, starting with Spark in Bengaluru.</p></div>
+<div><h2>Blog</h2><p>Notes on data systems, AI agents and leading technical teams.</p></div>
 <div>
 <ul class="list">
 {% assign shown = 0 %}{% for post in site.posts %}{% if post.series_part == nil or post.series_part == 1 %}{% if shown < 4 %}<li><a href="{{ post.external_url | default: post.url }}">{{ post.series_title | default: post.title }}</a><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%B %Y" }}</time></li>
