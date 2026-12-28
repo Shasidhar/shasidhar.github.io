@@ -36,6 +36,7 @@ a:hover{color:#732a17}
 .btn:hover{background:#fff;color:var(--ink)}
 .btn-main{background:#a84a30;border-color:#a84a30;color:#fff;font-weight:600}
 .btn-main:hover{background:#8b3921;border-color:#8b3921;color:#fff}
+.btn-icon{justify-content:center;width:52px;padding:0}
 .btn-plain{min-height:44px;padding:0 20px;background:#fff}
 
 .hero{position:relative;background:var(--wall);overflow:hidden}
