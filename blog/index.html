@@ -1,11 +1,11 @@
 ---
 layout: default
 title: Blog
-description: Posts by Shasidhar Eranti on Apache Spark, Kafka, Hadoop and data systems.
+description: Posts by Shasidhar Eranti on data systems, AI agents and leading technical teams.
 ---
 <section class="wrap band">
 <h1>Blog</h1>
-<p class="muted">Notes from building data systems, starting with Spark in Bengaluru.</p>
+<p class="muted">Notes on data systems, AI agents and leading technical teams.</p>
 <ul class="posts">
 {% for post in site.posts %}<li><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%-d %b %Y" }}</time><div><a href="{{ post.external_url | default: post.url }}">{{ post.title }}</a><p>{{ post.description }}</p></div></li>
 {% endfor %}</ul>
