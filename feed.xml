@@ -13,8 +13,8 @@ sitemap: false
 <title>{{ post.title | xml_escape }}</title>
 <description>{{ post.content | xml_escape }}</description>
 <pubDate>{{ post.date | date: "%a, %d %b %Y %H:%M:%S %z" }}</pubDate>
-<link>{{ site.url }}{{ post.url }}</link>
-<guid isPermaLink="true">{{ site.url }}{{ post.url }}</guid>
+<link>{% if post.external_url %}{{ post.external_url }}{% else %}{{ site.url }}{{ post.url }}{% endif %}</link>
+<guid isPermaLink="true">{% if post.external_url %}{{ post.external_url }}{% else %}{{ site.url }}{{ post.url }}{% endif %}</guid>
 </item>
 {% endfor %}</channel>
 </rss>

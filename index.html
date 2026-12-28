@@ -46,7 +46,7 @@ hero: true
 <div><h2>Blog</h2><p>Notes from building data systems, starting with Spark in Bengaluru.</p></div>
 <div>
 <ul class="list">
-{% assign shown = 0 %}{% for post in site.posts %}{% if post.series_part == nil or post.series_part == 1 %}{% if shown < 4 %}<li><a href="{{ post.url }}">{{ post.series_title | default: post.title }}</a><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%B %Y" }}</time></li>
+{% assign shown = 0 %}{% for post in site.posts %}{% if post.series_part == nil or post.series_part == 1 %}{% if shown < 4 %}<li><a href="{{ post.external_url | default: post.url }}">{{ post.series_title | default: post.title }}</a><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%B %Y" }}</time></li>
 {% assign shown = shown | plus: 1 %}{% endif %}{% endif %}{% endfor %}</ul>
 <p class="all"><a href="/blog/">All {{ site.posts | size }} posts</a></p>
 </div>

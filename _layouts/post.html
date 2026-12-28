@@ -11,8 +11,8 @@ layout: default
 {{ content }}
 </div>
 <nav class="more" aria-label="More posts">
-{% if page.previous %}<a href="{{ page.previous.url }}"><span>Older</span>{{ page.previous.title }}</a>{% endif %}
-{% if page.next %}<a href="{{ page.next.url }}"><span>Newer</span>{{ page.next.title }}</a>{% endif %}
+{% if page.previous %}<a href="{{ page.previous.external_url | default: page.previous.url }}"><span>Older</span>{{ page.previous.title }}</a>{% endif %}
+{% if page.next %}<a href="{{ page.next.external_url | default: page.next.url }}"><span>Newer</span>{{ page.next.title }}</a>{% endif %}
 </nav>
 <section class="comments" aria-label="Comments">
 <div id="disqus_thread"></div>
